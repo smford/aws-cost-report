@@ -10,7 +10,7 @@ if [ $EXIT_CODE -eq 0 ]; then
 fi
 
 # Check if the failure was a Rekor transparency log conflict
-if echo "$OUTPUT" | grep -qE "(createLogEntryConflict|already exists)"; then
+if grep -qE "(createLogEntryConflict|already exists)" <<< "$OUTPUT"; then
   echo "::warning::Rekor transparency log conflict detected: $OUTPUT"
 
   BUNDLE_FILE=""
